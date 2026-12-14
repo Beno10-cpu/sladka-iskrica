@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f4">
+<title>Sladka Iskrica | Domače sladice</title>
+<meta name="description" content="Sladka Iskrica – domače torte, pecivo in sladice, ustvarjene z ljubeznijo.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf7;color:#49352f}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000a}
+.logo{font-family:Georgia,serif;font-size:25px;color:#a65e69;font-weight:bold}
+nav a{margin-left:18px;text-decoration:none;color:#654b43;font-size:14px}
+.hero{padding:85px 8%;text-align:center;background:linear-gradient(#fff4f0dd,#fff4f0dd),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400') center/cover}
+.hero h1{font-family:Georgia,serif;font-size:52px;color:#9e5867;margin:0 0 15px}
+.hero p{font-size:18px;line-height:1.6}
+.btn{display:inline-block;background:#ad6975;color:white;padding:14px 27px;border:0;border-radius:30px;text-decoration:none;cursor:pointer;font-size:15px;margin-top:12px}
+section{padding:55px 7%}
+.heading{text-align:center;font-family:Georgia,serif;font-size:34px;color:#995965;margin-bottom:12px}
+.sub{text-align:center;color:#927b73;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.product{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 22px #76534b12}
+.product img{width:100%;height:210px;object-fit:cover}
+.product-info{padding:18px}
+.product h3{font-family:Georgia,serif;font-size:22px;margin:0 0 8px}
+.product p{color:#8b7770;font-size:14px;min-height:35px}
+.price{font-weight:bold;color:#a45e6b;font-size:19px}
+.add{background:#ad6975;color:white;border:0;border-radius:20px;padding:11px 17px;cursor:pointer;margin-top:12px}
+.about{background:#f9eee9;text-align:center;line-height:1.8}
+.cart{background:white;border-radius:16px;padding:22px;max-width:650px;margin:auto;box-shadow:0 4px 20px #0000000b}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-item button{border:0;background:#f5e6e5;color:#8f4f59;border-radius:12px;padding:5px 10px}
+.total{font-size:22px;font-weight:bold;text-align:right;margin-top:20px}
+form{max-width:550px;margin:25px auto 0;display:grid;gap:13px}
+input,textarea{width:100%;padding:14px;border:1px solid #e8d6d1;border-radius:10px;font:inherit;background:white}
+footer{background:#62464a;color:white;text-align:center;padding:35px 15px;line-height:1.8}
+footer a{color:white}
+@media(max-width:600px){
+ header{padding:15px 4%;flex-wrap:wrap;gap:10px}
+ .logo{font-size:21px}
+ nav a{margin-left:9px;font-size:12px}
+ .hero{padding:65px 5%}
+ .hero h1{font-size:39px}
+ section{padding:42px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">♡ Sladka Iskrica</div>
+<nav>
+<a href="#domov">Domov</a>
+<a href="#ponudba">Ponudba</a>
+<a href="#narocilo">Naročilo</a>
+</nav>
+</header>
+
+<div class="hero" id="domov">
+<h1>Sladka Iskrica</h1>
+<p>Sladki trenutki, ustvarjeni z ljubeznijo.<br>
+Odkrij svet domačih sladic in tort.</p>
+<a href="#ponudba" class="btn">Odkrij našo ponudbo</a>
+</div>
+
+<section id="ponudba">
+<h2 class="heading">Naša sladka ponudba</h2>
+<p class="sub">Za vsak trenutek nekaj posebnega.</p>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Čokoladna torta">
+<div class="product-info">
+<h3>Čokoladna torta</h3>
+<p>Bogata čokoladna torta za posebne trenutke.</p>
+<div class="price">35,00 €</div>
+<button class="add" onclick="add('Čokoladna torta',35)">Dodaj v košarico</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Sladka sladica">
+<div class="product-info">
+<h3>Jagodna sladica</h3>
+<p>Nežna sladica s svežim sadnim okusom.</p>
+<div class="price">4,50 €</div>
+<button class="add" onclick="add('Jagodna sladica',4.5)">Dodaj v košarico</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600" alt="Mafini">
+<div class="product-info">
+<h3>Domači mafini</h3>
+<p>Mehki in okusni mafini za vsak dan.</p>
+<div class="price">2,50 €</div>
+<button class="add" onclick="add('Domači mafini',2.5)">Dodaj v košarico</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600" alt="Piškoti">
+<div class="product-info">
+<h3>Domači piškoti</h3>
+<p>Sladki domači piškoti za vse generacije.</p>
+<div class="price">8,00 €</div>
+<button class="add" onclick="add('Domači piškoti',8)">Dodaj v košarico</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="about">
+<h2 class="heading">Ustvarjeno z ljubeznijo</h2>
+<p>V Sladki Iskrici verjamemo, da so najlepši trenutki še slajši ob dobri sladici. Naš cilj je ustvarjati sladke dobrote, ki pričarajo nasmeh in polepšajo vsak poseben trenutek.</p>
+</section>
+
+<section id="narocilo">
+<h2 class="heading">Tvoja košarica</h2>
+<p class="sub">Izberi svoje najljubše sladice.</p>
+<div class="cart">
+<div id="items">Košarica je trenutno prazna.</div>
+<div class="total">Skupaj: <span id="total">0,00 €</span></div>
+
+<form id="orderForm">
+<h3>Podatki za naročilo</h3>
+<input id="name" placeholder="Ime in priimek" required>
+<input id="phone" type="tel" placeholder="Telefonska številka" required>
+<input id="date" type="date" required>
+<textarea id="note" rows="3" placeholder="Posebne želje ali opombe"></textarea>
+<button class="btn" type="submit">Pripravi naročilo</button>
+</form>
+<p id="result" style="text-align:center;line-height:1.6"></p>
+</div>
+</section>
+
+<footer>
+<h2 style="font-family:Georgia,serif">♡ Sladka Iskrica</h2>
+<p>Sladki trenutki, ustvarjeni z ljubeznijo.</p>
+<p>Kontakt: podatke za stik še dodamo.</p>
+<p>© 2026 Sladka Iskrica</p>
+</footer>
+
+<script>
+let cart=[];
+
+function add(name,price){
+ const found=cart.find(x=>x.name===name);
+ if(found){found.qty++}
+ else{cart.push({name,price,qty:1})}
+ render();
+}
+
+function removeItem(index){
+ cart.splice(index,1);
+ render();
+}
+
+function render(){
+ const box=document.getElementById('items');
+ if(cart.length===0){
+ box.textContent='Košarica je trenutno prazna.';
+ }else{
+ box.innerHTML=cart.map((x,i)=>`
+ <div class="cart-item">
+ <span>${x.name} × ${x.qty}</span>
+ <span>${(x.price*x.qty).toFixed(2).replace('.',',')} € 
+ <button onclick="removeItem(${i})">Odstrani</button></span>
+ </div>`).join('');
+ }
+ const sum=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById('total').textContent=sum.toFixed(2).replace('.',',')+' €';
+}
+
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(cart.length===0){
+ document.getElementById('result').textContent='Najprej dodaj vsaj eno sladico v košarico.';
+ return;
+ }
+ const name=document.getElementById('name').value;
+ const phone=document.getElementById('phone').value;
+ const date=document.getElementById('date').value;
+ const note=document.getElementById('note').value;
+ const sum=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const message=
+ 'NAROČILO – SLADKA ISKRICA\n\n'+
+ 'Ime: '+name+'\nTelefon: '+phone+
+ '\nDatum prevzema: '+date+'\n\n'+
+ cart.map(x=>x.name+' x '+x.qty+' = '+(x.price*x.qty).toFixed(2)+' €').join('\n')+
+ '\n\nSkupaj: '+sum.toFixed(2)+' €'+
+ '\nOpombe: '+note;
+ document.getElementById('result').textContent=
+ 'Naročilo je pripravljeno! Kopiraj spodnje besedilo in ga pošlji slaščičarni. Naročilo še ni bilo poslano.';
+ const output=document.createElement('textarea');
+ output.value=message;
+ output.style.width='100%';
+ output.style.marginTop='15px';
+ output.rows=9;
+ output.readOnly=true;
+ output.id='orderText';
+ const old=document.getElementById('orderText');
+ if(old)old.remove();
+ document.getElementById('result').after(output);
+ const copy=document.createElement('button');
+ copy.className='btn';
+ copy.type='button';
+ copy.textContent='Kopiraj naročilo';
+ copy.onclick=async()=>{
+ try{
+ await navigator.clipboard.writeText(message);
+ copy.textContent='Kopirano!';
+ }catch(err){
+ output.select();
+ document.execCommand('copy');
+ copy.textContent='Kopirano!';
+ }
+ };
+ const oldButton=document.getElementById('copyOrder');
+ if(oldButton)oldButton.remove();
+ copy.id='copyOrder';
+ output.after(copy);
+});
+</script>
+
+</body>
+</html>
